@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Click Quest</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: #fff;
+    text-align: center;
+    padding: 30px;
+  }
+  button {
+    padding: 15px 25px;
+    font-size: 18px;
+    margin: 10px;
+    cursor: pointer;
+  }
+  .box {
+    background: #222;
+    padding: 20px;
+    border-radius: 10px;
+    display: inline-block;
+  }
+</style>
+</head>
+<body>
+
+<h1>⚔️ Click Quest</h1>
+
+<div class="box">
+  <p>Score: <span id="score">0</span></p>
+  <p>Click Power: <span id="power">1</span></p>
+
+  <button onclick="clickGame()">Click!</button>
+  <br>
+  <button onclick="upgrade()">Upgrade (+1 Power)<br>Cost: <span id="cost">10</span></button>
+</div>
+
+<script>
+let gameData = {
+  score: 0,
+  power: 1,
+  upgradeCost: 10
+};
+
+// Load save
+if (localStorage.getItem("clickQuestSave")) {
+  gameData = JSON.parse(localStorage.getItem("clickQuestSave"));
+}
+
+// Update UI
+function updateUI() {
+  document.getElementById("score").textContent = gameData.score;
+  document.getElementById("power").textContent = gameData.power;
+  document.getElementById("cost").textContent = gameData.upgradeCost;
+}
+
+// Save game
+function saveGame() {
+  localStorage.setItem("clickQuestSave", JSON.stringify(gameData));
+}
+
+// Click action
+function clickGame() {
+  gameData.score += gameData.power;
+  saveGame();
+  updateUI();
+}
+
+// Upgrade action
+function upgrade() {
+  if (gameData.score >= gameData.upgradeCost) {
+    gameData.score -= gameData.upgradeCost;
+    gameData.power++;
+    gameData.upgradeCost = Math.floor(gameData.upgradeCost * 1.5);
+    saveGame();
+    updateUI();
+  }
+}
+
+// Auto-save every 5 seconds
+setInterval(saveGame, 5000);
+
+updateUI();
+</script>
+
+</body>
+</html>
